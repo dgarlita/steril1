@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - Pharmensarta</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        :root { --dark-blue: #031B4E; --accent-blue: #1D4ED8; --text-muted: #64748B; }
+        body { background: #F8FAFC; padding-bottom: 100px; color: #1E293B; }
+        
+        header { background: #fff; border-bottom: 1px solid #E2E8F0; padding: 16px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .btn-back { background: #F1F5F9; padding: 10px 20px; border-radius: 25px; font-weight: 700; font-size: 12px; text-decoration: none; color: var(--dark-blue); }
+
+        .main-wrapper { max-width: 1280px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        
+        /* Galeri Box Kiri */
+        .gallery-container { display: flex; flex-direction: column; gap: 20px; }
+        .main-preview-box { background: #F1F5F9; border-radius: 24px; height: 450px; display: flex; align-items: center; justify-content: center; position: relative; border: 1px solid #E2E8F0; }
+        .main-preview-box img { max-width: 85%; max-height: 85%; object-fit: contain; }
+
+        /* Detail Atribut Kanan */
+        .meta-category { color: var(--accent-blue); font-size: 13px; font-weight: 700; text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px; }
+        .product-title { font-size: 36px; color: var(--dark-blue); font-weight: 800; margin-bottom: 10px; }
+        .product-subtitle { color: var(--text-muted); font-size: 14px; margin-bottom: 30px; }
+        
+        .info-grid-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px; }
+        .info-mini-card { background: #fff; border: 1px solid #E2E8F0; padding: 15px 20px; border-radius: 16px; }
+        .info-mini-card label { font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 4px; }
+        .info-mini-card span { font-size: 14px; font-weight: 700; color: var(--dark-blue); }
+        .status-avail { color: #10B981 !important; display: flex; align-items: center; gap: 6px; font-weight: 700; }
+
+        /* Pilihan Pil Dosis */
+        .option-section { margin-bottom: 25px; }
+        .option-title { font-size: 13px; font-weight: 700; color: var(--dark-blue); margin-bottom: 12px; }
+        .pill-group { display: flex; gap: 10px; }
+        .pill { background: #fff; border: 1px solid #E2E8F0; padding: 10px 24px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .pill.active { background: var(--accent-blue); color: #fff; border-color: var(--accent-blue); }
+
+        /* Tombol Aksi */
+        .actions-row { display: flex; gap: 15px; margin-top: 35px; margin-bottom: 25px; }
+        .btn-action-primary { background: var(--accent-blue); color: #fff; padding: 16px 32px; border-radius: 16px; font-weight: 700; font-size: 14px; flex: 1; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 12px rgba(29, 78, 216, 0.2); }
+        .btn-action-secondary { background: #fff; color: var(--dark-blue); padding: 16px 32px; border-radius: 16px; font-weight: 700; font-size: 14px; flex: 1; border: 1px solid #E2E8F0; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        
+        .download-links { display: flex; gap: 25px; font-size: 13px; font-weight: 600; color: var(--accent-blue); margin-top: 25px; }
+        .download-links a { text-decoration: none; display: flex; align-items: center; gap: 6px; }
+
+        /* Tab Menu Deskripsi Bawah */
+        .tabs-container { max-width: 1280px; margin: 60px auto 0 auto; padding: 0 20px; }
+        .tabs-nav { display: flex; border-bottom: 1px solid #E2E8F0; overflow-x: auto; gap: 10px; scrollbar-width: none; }
+        .tab-trigger { padding: 15px 25px; font-size: 13px; font-weight: 700; color: var(--text-muted); cursor: pointer; white-space: nowrap; border-bottom: 3px solid transparent; }
+        .tab-trigger.active { color: var(--accent-blue); border-bottom-color: var(--accent-blue); font-weight: 800; }
+        .tab-content-panel { background: #fff; border: 1px solid #E2E8F0; border-top: none; padding: 40px; border-radius: 0 0 20px 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.01); }
+        .tab-content-panel h5 { font-size: 18px; color: var(--dark-blue); margin-bottom: 15px; font-weight: 700; }
+        .tab-content-panel p { font-size: 14px; color: #475569; line-height: 1.8; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div style="font-weight: 800; color: var(--dark-blue);">PHARMENSARTA</div>
+        <a href="products.html" class="btn-back"><i class="fa-solid fa-arrow-left"></i> BACK </a>
+    </header>
+
+    <main class="main-wrapper">
+        <div class="gallery-container">
+            <div class="main-preview-box">
+                <img id="mainPreview" src="infusion.jpeg" alt="Product Image">
+            </div>
+        </div>
+
+        <div>
+            <div class="meta-category" id="prodCategory">Loading...</div>
+            <h2 class="product-title" id="prodTitle">Loading...</h2>
+            <p class="product-subtitle" id="prodSubtitle">Loading...</p>
+            
+            <div class="info-grid-cards">
+                <div class="info-mini-card"><label>Dosage Form</label><span id="prodForm">-</span></div>
+                <div class="info-mini-card"><label>Registration No.</label><span id="prodReg">-</span></div>
+                <div class="info-mini-card" style="grid-column: span 2;">
+                    <label>Product Status</label>
+                    <span class="status-avail"><i class="fa-solid fa-circle-check"></i> Available</span>
+                </div>
+            </div>
+
+            <div class="option-section">
+                <div class="option-title">Select Volume</div>
+                <div class="pill-group" id="volumeGroup">
+                </div>
+            </div>
+
+            <div class="option-section">
+                <div class="option-title">Select Strength</div>
+                <div class="pill-group" id="strengthGroup">
+                </div>
+            </div>
+
+            <div class="actions-row">
+                <button class="btn-action-primary"><i class="fa-solid fa-envelope"></i> Request Quotation</button>
+                <button class="btn-action-secondary"><i class="fa-solid fa-file-shield"></i> Request Sample</button>
+            </div>
+
+            <div class="download-links">
+                <a href="#"><i class="fa-solid fa-file-pdf"></i> Technical Data Sheet</a>
+                <a href="#"><i class="fa-solid fa-file-medical"></i> Certificate of Analysis</a>
+            </div>
+        </div>
+    </main>
+
+    <div class="tabs-container">
+        <div class="tabs-nav">
+            <div class="tab-trigger active" onclick="switchTab(event, 'overview')">Overview</div>
+            <div class="tab-trigger" onclick="switchTab(event, 'indications')">Indications</div>
+            <div class="tab-trigger" onclick="switchTab(event, 'dosage')">Dosage</div>
+            <div class="tab-trigger" onclick="switchTab(event, 'warnings')">Warnings</div>
+        </div>
+        <div class="tab-content-panel">
+            <div id="tab-text">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DATA SETIAP PRODUK
+        const productsData = {
+            infusion: {
+                category: "Infusion Solution",
+                title: "Dextrolyte",
+                subtitle: "Sterile, nonpyrogenic solution for fluid and electrolyte replenishment.",
+                form: "Intravenous Infusion",
+                reg: "IDM000363199",
+                images: ["infusion.jpeg"],
+                volumes: ["100 mL", "250 mL", "500 mL"],
+                strengths: ["0.9%", "5%", "10%"],
+                overview: "Sodium Chloride Injection USP is a sterile, nonpyrogenic solution for fluid and electrolyte replenishment in single dose containers for intravenous administration.",
+                indications: "Indicated as an immediate source of water and electrolytes. High effectiveness in restoring extracellular fluid volume depletion.",
+                dosage: "As directed by a physician. Dosage, rate, and duration of administration are dependent upon the age, weight, and metabolic condition of the patient.",
+                warnings: "Should be used with great care, if at all, in patients with congestive heart failure, severe renal insufficiency, and in clinical states with edema."
+            },
+            ampoule: {
+                category: "Ampoule Injection",
+                title: "Propranolol Hydrochloride Injection",
+                subtitle: "Beta-adrenergic receptor blocking agent for acute cardiovascular management.",
+                form: "Intramuscular / Intravenous",
+                reg: "IDM000363199",
+                images: ["propanolol.jpeg"],
+                volumes: ["1 mL", "2 mL"],
+                strengths: ["1 mg/mL", "5 mg/mL"],
+                overview: "Propranolol Hydrochloride Injection is a clear sterile solution used for the management of life-threatening arrhythmias or severe cardiac interventions.",
+                indications: "Management of cardiac arrhythmias, hypertrophic subaortic stenosis, and pheochromocytoma.",
+                dosage: "Administered intravenously under strict ECG monitoring. The usual initial dose is 1 to 3 mg.",
+                warnings: "Contraindicated in patients with bronchial asthma, sinus bradycardia, and cardiogenic shock."
+            },
+            reconstitution: {
+                category: "Reconstitution Injection",
+                title: "Clindamycin Recontitution for Injection",
+                subtitle: "Sterile lyophilized powder for severe susceptible bacterial infections.",
+                form: "Lyophilized Powder for Reconstitution",
+                reg: "IDM000363199",
+                images: ["klindamisin.jpeg"],
+                volumes: ["300 mg", "600 mg", "900 mg"],
+                strengths: ["Standard", "High Potency"],
+                overview: "Clindamycin Phosphate for Injection is a water-soluble antibiotic that must be reconstituted with sterile solvent before parenteral usage.",
+                indications: "Treatment of serious respiratory tract infections, skin infections, and septicemia caused by susceptible anaerobic bacteria.",
+                dosage: "Adults: 600 to 2700 mg/day in 2, 3, or 4 equal doses depending on the severity of the infection.",
+                warnings: "Can cause severe pseudomembranous colitis. Discontinue immediately if significant diarrhea occurs."
+            },
+            vial: {
+                category: "Vial Injection",
+                title: "Dompharin Liquid Injection",
+                subtitle: "Sterile liquid vial multidose solution for gastroprokinetic care.",
+                form: "Liquid Vial Injection",
+                reg: "IDM000363199",
+                images: ["dompharin.jpeg"],
+                volumes: ["5 mL", "10 mL"],
+                strengths: ["5 mg/mL", "10 mg/mL"],
+                overview: "Dompharin liquid injection provides immediate stabilization for gastrointestinal motility issues in highly controlled multi-dose glass vials.",
+                indications: "Indicated for severe dyspeptic symptom complex and severe nausea/vomiting reduction.",
+                dosage: "Intravenous or intramuscular delivery based on standard body-weight calculations as prescribed.",
+                warnings: "Not to be used when increased gastrointestinal motility could be harmful (e.g., gastrointestinal hemorrhage)."
+            },
+            eardrops: {
+                category: "Otic Care",
+                title: "Sterile Otic Drops Solution",
+                subtitle: "Gentle, non-irritating formula for effective ear canal therapeutic delivery.",
+                form: "Otic Solution Drops",
+                reg: "DKL000363188",
+                images: ["eardrop.jpeg"],
+                volumes: ["5 mL", "15 mL"],
+                strengths: ["Regular", "Extra Soothing"],
+                overview: "Our Sterile Otic Drops offer direct microbiological action inside the outer ear canal without altering internal systemic balances.",
+                indications: "Treatment of superficial bacterial infections of the external auditory canal.",
+                dosage: "Instill 3 to 4 drops into the affected ear canal 2 to 3 times daily as required.",
+                warnings: "Do not use if the eardrum (tympanic membrane) is perforated or torn."
+            }
+        };
+
+        // AMBIL ID DARI URL PARAMETER
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id') || 'infusion'; // default ke infusion jika kosong
+        const currentProduct = productsData[productId];
+
+        // TAMPILKAN DATA KE DOM
+        if (currentProduct) {
+            document.title = `${currentProduct.title} - Pharmensarta`;
+            document.getElementById('prodCategory').innerText = currentProduct.category;
+            document.getElementById('prodTitle').innerText = currentProduct.title;
+            document.getElementById('prodSubtitle').innerText = currentProduct.subtitle;
+            document.getElementById('prodForm').innerText = currentProduct.form;
+            document.getElementById('prodReg').innerText = currentProduct.reg;
+            document.getElementById('mainPreview').src = currentProduct.images[0];
+
+            // Render Volume Pills
+            const volGroup = document.getElementById('volumeGroup');
+            currentProduct.volumes.forEach((v, idx) => {
+                volGroup.innerHTML += `<div class="pill ${idx === 0 ? 'active' : ''}" onclick="selectPill(this)">${v}</div>`;
+            });
+
+            // Render Strength Pills
+            const strGroup = document.getElementById('strengthGroup');
+            currentProduct.strengths.forEach((s, idx) => {
+                strGroup.innerHTML += `<div class="pill ${idx === 0 ? 'active' : ''}" onclick="selectPill(this)">${s}</div>`;
+            });
+
+            // Default Overview Content
+            document.getElementById('tab-text').innerHTML = `<h5>Product Overview</h5><p>${currentProduct.overview}</p>`;
+        }
+
+        // PIL & TAB JAVASCRIPT LOGIC
+        function selectPill(element) {
+            element.parentElement.querySelectorAll('.pill').forEach(s => s.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        function switchTab(event, tabName) {
+            document.querySelectorAll('.tab-trigger').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const contentBox = document.getElementById('tab-text');
+            if(tabName === 'overview') {
+                contentBox.innerHTML = `<h5>Product Overview</h5><p>${currentProduct.overview}</p>`;
+            } else if(tabName === 'indications') {
+                contentBox.innerHTML = `<h5>Indications & Clinical Usage</h5><p>${currentProduct.indications}</p>`;
+            } else if(tabName === 'dosage') {
+                contentBox.innerHTML = `<h5>Dosage & Administration</h5><p>${currentProduct.dosage}</p>`;
+            } else if(tabName === 'warnings') {
+                contentBox.innerHTML = `<h5>Warnings & Precautions</h5><p>${currentProduct.warnings}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>

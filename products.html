@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Sterile Product Portfolio - Pharmensarta</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        :root { --dark-blue: #031B4E; --primary-blue: #0A3981; --accent-blue: #1D4ED8; --text-muted: #64748B; }
+        body { background-color: #F8FAFC; color: #1E293B; }
+        
+        header { background: #fff; border-bottom: 1px solid #E2E8F0; position: sticky; top: 0; z-index: 1000; }
+        .navbar { max-width: 1440px; margin: 0 auto; padding: 16px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .logo-container { display: flex; align-items: center; gap: 12px; }
+        .logo-img { height: 40px; }
+        .logo-text h1 { font-size: 16px; font-weight: 800; color: var(--dark-blue); text-transform: uppercase; }
+        
+        .nav-menu { display: flex; gap: 6px; list-style: none; background: #F1F5F9; padding: 6px; border-radius: 30px; }
+        .nav-link { font-size: 12px; font-weight: 700; color: #64748B; padding: 8px 16px; border-radius: 20px; text-decoration: none; }
+        .nav-link.active { color: var(--dark-blue); background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+
+        .products-hero { background: linear-gradient(135deg, #031B4E 0%, #0A3981 100%); color: #ffffff; padding: 70px 40px; }
+        .hero-inner { max-width: 1280px; margin: 0 auto; }
+        .breadcrumb { font-size: 12px; opacity: 0.7; margin-bottom: 12px; font-weight: 600; }
+        .products-hero h2 { font-size: 42px; font-weight: 800; margin-bottom: 15px; letter-spacing: -0.5px; }
+        .products-hero p { opacity: 0.8; font-size: 15px; max-width: 750px; line-height: 1.6; }
+
+        .catalog-section { max-width: 1280px; margin: 0 auto; padding: 60px 40px 100px 40px; }
+        .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        
+        .product-card { background: #ffffff; border: 1px solid #E2E8F0; border-radius: 24px; overflow: hidden; position: relative; transition: all 0.3s; display: flex; flex-direction: column; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(3,27,78,0.08); border-color: var(--accent-blue); }
+        
+        .product-badge { position: absolute; top: 20px; left: 20px; background: rgba(255,255,255,0.95); color: var(--accent-blue); font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .product-img { width: 100%; height: 230px; object-fit: cover; }
+        
+        .product-info { padding: 25px; display: flex; flex-direction: column; flex-grow: 1; }
+        .product-info h4 { font-size: 18px; color: var(--dark-blue); font-weight: 700; margin-bottom: 12px; }
+        .product-info p { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 20px; flex-grow: 1; }
+        
+        .view-products-link { font-size: 13px; font-weight: 700; color: var(--accent-blue); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; margin-top: auto; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo-container">
+                <img src="logo.png" class="logo-img" alt="Logo">
+                <div class="logo-text"><h1>PHARMENSARTA</h1></div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">HOME</a></li>
+                <li><a href="products.html" class="nav-link active">OUR PRODUCTS</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="products-hero">
+        <div class="hero-inner">
+            <div class="breadcrumb">Home &gt; Our Products</div>
+            <h2>Our Sterile Product Portfolio</h2>
+            <p>A comprehensive range of sterile pharmaceutical products developed and manufactured to the highest international quality standards.</p>
+        </div>
+    </div>
+
+    <main class="catalog-section">
+        <div class="product-grid">
+            <div class="product-card">
+                <span class="product-badge">12 Products</span>
+                <img src="infusion.jpeg" class="product-img">
+                <div class="product-info">
+                    <h4>Infusion Solutions</h4>
+                    <p>High-quality sterile infusion solutions for fluid and electrolyte replenishment across clinical settings.</p>
+                    <a href="product-detail.html?id=infusion" class="view-products-link">View Products <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="product-card">
+                <span class="product-badge">18 Products</span>
+                <img src="propanolol.jpeg" class="product-img">
+                <div class="product-info">
+                    <h4>Ampoule Injection</h4>
+                    <p>Precision-sealed sterile ampoules supporting a wide range of injectable therapies.</p>
+                    <a href="product-detail.html?id=ampoule" class="view-products-link">View Products <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="product-card">
+                <span class="product-badge">9 Products</span>
+                <img src="klindamisin.jpeg" class="product-img">
+                <div class="product-info">
+                    <h4>Reconstitution Injection</h4>
+                    <p>Lyophilized powder formulations for injection, reconstituted at the point of care.</p>
+                    <a href="product-detail.html?id=reconstitution" class="view-products-link">View Products <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="product-card">
+                <span class="product-badge">15 Products</span>
+                <img src="dompharin.jpeg" class="product-img">
+                <div class="product-info">
+                    <h4>Vial Injection</h4>
+                    <p>Sterile vials engineered for safe, accurate, and effective parenteral administration.</p>
+                    <a href="product-detail.html?id=vial" class="view-products-link">View Products <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="product-card">
+                <span class="product-badge">6 Products</span>
+                <img src="eardrop.jpeg" class="product-img">
+                <div class="product-info">
+                    <h4>Ear Drops</h4>
+                    <p>Gentle, sterile otic solutions formulated for effective and comfortable ear care.</p>
+                    <a href="product-detail.html?id=eardrops" class="view-products-link">View Products <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
